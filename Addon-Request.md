@@ -6,30 +6,6 @@ This is especially useful for plugins, whose access to addon's classes is restri
 
 ## Available Addon Requests
 
-### Get a Sign Info: `getSignInfo`
-
-```java
-/**
- * Since v1.6.2
- * Gets the warp sign text and material type for player's UUID in world
- * @param playerUUID UUID of the player, not null.
- * @param worldName Name of the world (Overworld) the island is in, not null.
- * @return SignCache object that contains sign's content and type
- */
-public SignCache getSignInfo(UUID playerUUID, String worldName) {
-    return (SignCache) new AddonRequestBuilder()
-        .addon("WelcomeWarps")
-        .label("getSignInfo")
-        .addMetaData("world", worldName)
-        .addMetaData("uuid", playerUUID)
-        .request();
-}
-```
-
-Possible values returned:
-* `SignCache` object that contains empty `List<String>` and material `AIR`.
-* `SignCache` object that contains `List<String>` with each line of sign, and material type of sign.
-
 ### Get Sorted Warps: `getSortedWarps`
 
 ```java
