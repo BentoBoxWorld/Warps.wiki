@@ -6,121 +6,135 @@ This is especially useful for plugins, whose access to addon's classes is restri
 
 ## Available Addon Requests
 
-### Get Sorted Warps: `getSortedWarps`
+### Get Challenge List: `challenge-list`
 
 ```java
 /**
- * Since v1.6.2
- * Returns a sorted list of warps with most recent players listed first.
+ * Returns a list of challenges that are active in the given world.
  * @param worldName Name of the world (Overworld) the island is in, not null.
- * @return a List containing the UUIDs of the island owners whose island has a warp sign,
- *         or an empty list if the specified world doesn't exist or doesn't contain warps.
+ * @return a List containing the strings that represents unique challenge id's in the given world,
+ *         or an empty list if the specified world doesn't exist or doesn't contain any challenge.
  */
-public List<UUID> getSortedWarps(String worldName) {
-    return (List<UUID>) new AddonRequestBuilder()
-        .addon("WelcomeWarps")
-        .label("getSortedWarps")
-        .addMetaData("world", worldName)
+public List<String> getChallenges(String worldName) {
+    return (List<String>) new AddonRequestBuilder()
+        .addon("Challenges")
+        .label("challenge-list")
+        .addMetaData("world-name", worldName)
         .request();
 }
 ```
 
 Possible values returned:
-* an empty List if the specified world doesn't exist or doesn't contain warps;
-* a List containing the UUIDs of the island owners whose island has a warp sign ordered by most recent added.
+* an empty List if the specified world doesn't exist or doesn't contain any challenge;
+* a List containing the strings that represents unique challenge id's.
 
-### Get Player Warp Location: `getWarp`
+### Get Challenge Data: `challenge-data`
 
 ```java
 /**
- * Since v1.6.2
- * Returns the location of the warp for player or null if one is not found
- * @param playerUUID UUID of the player, not null.
- * @param worldName Name of the world (Overworld) the island is in, not null.
- * @return a Location that represents warp sign location,
- *         or null if one is not found.
+ * Returns the challenge data for given challenge id.
+ * @param challengeId String ID of the challenge, not null.
+ * @return a Map that contains some internal challenge object data,
+ *         or empty map if challenge is not defined.
  */
-public Location getWarp(UUID playerUUID, String worldName) {
-    return (Location) new AddonRequestBuilder()
-        .addon("WelcomeWarps")
-        .label("getWarp")
-        .addMetaData("world", worldName)
-        .addMetaData("uuid", playerUUID)
+public Map<String, Object> getChallengeDataMap(String challengeId) {
+    return (Map<String, Object>) new AddonRequestBuilder()
+        .addon("Challenges")
+        .label("challenge-data")
+        .addMetaData("challenge-name", challengeId)
         .request();
 }
 ```
 
 Possible values returned:
-* null if player does not has warp in given world;
-* a Location of the warp sign.
+* a empty Map if challenge with the given id is not found;
+* a map that contains some internal challenges object data:
+	* `uniqueId`: the same id that was passed to this handler. (`Entry<String, String>`)
+	* `name`: String object of display name for a challenge. (`Entry<String, String>`)
+	* `icon`: ItemStack object that represents a challenge. (`Entry<String, ItemStack>`)
+	* `levelId`: String object of levelId that this challenge is linked. (`Entry<String, String>`)
+	* `order`: Integer object of order number for a given challenge. (`Entry<String, Integer>`)
+	* `deployed`: a boolean object of deployment status. (`Entry<String, Boolean>`)
+	* `description`: List of strings that represents challenges description. (`Entry<String, List<String>>`)
+	* `type`: String object that represents challenges type. (`Entry<String, String>`)
+	* `repeatable`: a boolean object of a repeatable option. (`Entry<String, Boolean>`)
+	* `maxTimes`: Integer object that represents how many times challenge can be completed. (`Entry<String, Integer>`)
 
-### Get all warp in World: `getWarpMap`
+
+### Get Challenge Level List: `level-list`
 
 ```java
 /**
- * Returns the players whose island has a warp sign in given world mapped to the warp sign location.
+ * Returns a list of challenge levels that are active in the given world.
  * @param worldName Name of the world (Overworld) the island is in, not null.
- * @return a Map containing the UUIDs of the island owners whose island has a warp sign, mapped to the warp sign location,
- *         or an empty map if the specified world doesn't exist or doesn't contain warp sign.
+ * @return a List containing the strings that represents unique challenge level id's in the given world,
+ *         or an empty list if the specified world doesn't exist or doesn't contain any challenge level.
  */
-public Map<UUID, Location> getWarpMap(String worldName) {
-    return (Map<UUID, Location>) new AddonRequestBuilder()
-        .addon("WelcomeWarps")
-        .label("getWarpMap")
-        .addMetaData("world", worldName)
+public List<String> getChallengeLevels(String worldName) {
+    return (List<String>) new AddonRequestBuilder()
+        .addon("Challenges")
+        .label("level-list")
+        .addMetaData("world-name", worldName)
         .request();
 }
 ```
 
 Possible values returned:
-* an empty Map if the specified world doesn't exist or doesn't contain warp signs;
-* a Map containing the UUIDs of the island owners whose island has a warp sign, mapped to the warp sign location.
+* an empty List if the specified world doesn't exist or doesn't contain any challenge level;
+* a List containing the strings that represents unique challenge level id's.
 
-### Check if player has a warp sign: `hasWarp`
+### Get Challenge Level Data: `level-data`
 
 ```java
 /**
- * Since v1.6.2
- * Returns if given player in given world has a warp sign.
- * @param playerUUID UUID of the player, not null.
- * @param worldName Name of the world (Overworld) the island is in, not null.
- * @return {@code true} if player has a warp sign in given world,
- *         otherwise {@code false}.
+ * Returns the challenge level data for given challenge level id.
+ * @param levelId String ID of the challenge level, not null.
+ * @return a Map that contains some internal challenge level object data,
+ *         or empty map if challenge level is not defined.
  */
-public boolean hasWarp(UUID playerUUID, String worldName) {
-    return (boolean) new AddonRequestBuilder()
-        .addon("WelcomeWarps")
-        .label("hasWarp")
-        .addMetaData("world", worldName)
-        .addMetaData("uuid", playerUUID)
+public Map<String, Object> getChallengeLevelData(String levelId) {
+    return (Map<String, Object>) new AddonRequestBuilder()
+        .addon("Challenges")
+        .label("level-data")
+        .addMetaData("level-name", levelId)
         .request();
 }
 ```
 
 Possible values returned:
-* false if player does not has warp in given world;
-* true if player has a warp sign in given world.
+* a empty Map if a challenge level with the given id is not found;
+* a map that contains some internal challenge level object data:
+	* `uniqueId`: the same id that was passed to this handler. (`Entry<String, String>`)
+	* `name`: String object of display name for a challenge level. (`Entry<String, String>`)
+	* `icon`: ItemStack object that represents a challenge level. (`Entry<String, ItemStack>`)
+	* `world`: String object that represents world name where level operates. (`Entry<String, String>`)
+	* `order`: Integer object of order number for a given challenge level. (`Entry<String, Integer>`)
+	* `message`: String object that represents level unlock message. (`Entry<String, String>`)
+	* `waiveramount`: Integer object of waiver amount for a given challenge level. (`Entry<String, Integer>`)
+	* `challenges`: List of strings that represents challenges that are owned by the given level. (`Entry<String, List<String>>`)
 
 
-### Get Set of all Warps: `listWarps`
+### Get Completed Challenges: `completed-challenges`
 
 ```java
 /**
- * Since v1.6.2
- * Returns a Set that contains all known warps in given world
+ * Returns a list of challenge's id which given player is completed in the given world.
+ * @param playerUUID Player UUID who's data must be returned, not null.
  * @param worldName Name of the world (Overworld) the island is in, not null.
- * @return a Set containing the UUIDs of the island owners whose island has a warp sign,
- *         or an empty Set if the specified world doesn't exist or doesn't contain warps.
+ * @return a Set containing the strings that represents unique challenge id's in the given world that are completed,
+ *         or an empty set if the specified world doesn't exist or player hasn't completed any challenge.
  */
-public Set<UUID> listWarps(String worldName) {
-    return (Set<UUID>) new AddonRequestBuilder()
-        .addon("WelcomeWarps")
-        .label("listWarps")
-        .addMetaData("world", worldName)
+public Set<String> getCompletedChallenges(UUID playerUUID, String worldName) {
+    return (Set<String>) new AddonRequestBuilder()
+        .addon("Challenges")
+        .label("completed-challenges")
+        .addMetaData("player", playerUUID)
+        .addMetaData("world-name", worldName)
         .request();
 }
 ```
 
 Possible values returned:
-* an empty Set if the specified world doesn't exist or doesn't contain warps;
-* a Set containing the UUIDs of the island owners whose island has a warp sign.
+* an empty Set if the specified world doesn't exist or player hasn't completed any challenge.;
+* a Set containing the strings that represents unique challenge id's that are completed by given player in the given world.
+
