@@ -40,7 +40,7 @@ Possible values returned:
  * @return a Location that represents warp sign location,
  *         or null if one is not found.
  */
-public Location getWarp(UUID playerUUID, String worldName) {
+public Location getWarp(String playerUUID, String worldName) {
     return (Location) new AddonRequestBuilder()
         .addon("Warps")
         .label("getWarp")
@@ -86,7 +86,7 @@ Possible values returned:
  * @return {@code true} if player has a warp sign in given world,
  *         otherwise {@code false}.
  */
-public boolean hasWarp(UUID playerUUID, String worldName) {
+public boolean hasWarp(String playerUUID, String worldName) {
     return (boolean) new AddonRequestBuilder()
         .addon("Warps")
         .label("hasWarp")
